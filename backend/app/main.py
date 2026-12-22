@@ -45,6 +45,20 @@ app.add_middleware(
 )
 
 
+@app.get("/")
+async def root() -> dict:
+    return {
+        "app": settings.app_name,
+        "tagline": "Discover what you don't know.",
+        "status": "ok",
+        "version": settings.app_version,
+        "mode": settings.active_mode,
+        "model": settings.active_model,
+        "health": "/api/health",
+        "docs": "/docs",
+    }
+
+
 @app.get("/api/health", response_model=HealthResponse)
 async def health_check() -> HealthResponse:
     return HealthResponse(

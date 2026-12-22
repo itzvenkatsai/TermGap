@@ -11,7 +11,8 @@ import type {
   RoadmapResponse,
 } from '../types';
 
-const API_BASE = '/api';
+const RAW_API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, '');
+const API_BASE = RAW_API_BASE ? `${RAW_API_BASE}/api` : '/api';
 
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, {
