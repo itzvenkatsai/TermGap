@@ -1,0 +1,13 @@
+# Environment variables & secrets
+.env
+backend/.env
+*.env.local
+
+# Dependencies & build artifacts
+node_modules/
+frontend/dist/
+backend/.venv/
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+.DS_Store
