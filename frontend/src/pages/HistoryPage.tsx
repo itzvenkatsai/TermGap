@@ -72,7 +72,7 @@ export const HistoryPage: React.FC<HistoryPageProps> = ({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search sessions or concepts..."
-            className="input-field pl-8 py-1.5 text-xs"
+            className="input-field pl-9 py-1.5 text-xs"
           />
         </div>
       </div>

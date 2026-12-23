@@ -61,6 +61,7 @@ const TermGapApp: React.FC = () => {
   const [draftTitle, setDraftTitle] = useState('');
   const [draftSourceName, setDraftSourceName] = useState<string | undefined>(undefined);
   const [inputTabSignal, setInputTabSignal] = useState(0);
+  const [conceptsTabSignal, setConceptsTabSignal] = useState(0);
 
   // Async loading & error states for roadmap / quiz
   const [roadmapLoading, setRoadmapLoading] = useState(false);
@@ -341,6 +342,9 @@ const TermGapApp: React.FC = () => {
 
   const handleOpenSession = (id: string, target: NavRoute = 'analyse') => {
     setActiveSessionId(id);
+    if (target === 'analyse') {
+      setConceptsTabSignal((n) => n + 1);
+    }
     setRoute(target);
   };
 
@@ -425,7 +429,9 @@ const TermGapApp: React.FC = () => {
           draftTitle={draftTitle}
           draftSourceName={draftSourceName}
           initialTabSignal={inputTabSignal}
+          initialConceptsTabSignal={conceptsTabSignal}
           onConsumeInputTab={() => setInputTabSignal(0)}
+          onConsumeConceptsTab={() => setConceptsTabSignal(0)}
           onDraftChange={(patch) => {
             if (patch.content !== undefined) setDraftContent(patch.content);
             if (patch.inputType !== undefined) setDraftInputType(patch.inputType);

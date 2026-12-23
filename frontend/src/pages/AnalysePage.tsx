@@ -38,7 +38,9 @@ interface AnalysePageProps {
   draftTitle: string;
   draftSourceName?: string;
   initialTabSignal?: number;
+  initialConceptsTabSignal?: number;
   onConsumeInputTab?: () => void;
+  onConsumeConceptsTab?: () => void;
   onDraftChange: (patch: {
     content?: string;
     inputType?: InputType;
@@ -61,7 +63,9 @@ export const AnalysePage: React.FC<AnalysePageProps> = ({
   draftTitle,
   draftSourceName,
   initialTabSignal,
+  initialConceptsTabSignal,
   onConsumeInputTab,
+  onConsumeConceptsTab,
   onDraftChange,
   onSessionCreated,
   onRateConcept,
@@ -74,7 +78,7 @@ export const AnalysePage: React.FC<AnalysePageProps> = ({
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [tab, setTab] = useState<'input' | 'concepts'>(
-    initialTabSignal ? 'input' : activeSession && activeSession.concepts.length > 0 ? 'concepts' : 'input'
+    initialConceptsTabSignal ? 'concepts' : 'input'
   );
 
   useEffect(() => {
@@ -83,6 +87,13 @@ export const AnalysePage: React.FC<AnalysePageProps> = ({
       onConsumeInputTab?.();
     }
   }, [initialTabSignal, onConsumeInputTab]);
+
+  useEffect(() => {
+    if (initialConceptsTabSignal) {
+      setTab('concepts');
+      onConsumeConceptsTab?.();
+    }
+  }, [initialConceptsTabSignal, onConsumeConceptsTab]);
   const [analysing, setAnalysing] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [dragActive, setDragActive] = useState(false);
@@ -556,7 +567,7 @@ export const AnalysePage: React.FC<AnalysePageProps> = ({
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Filter concepts..."
-                      className="input-field pl-8 py-1.5 text-xs"
+                      className="input-field pl-9 py-1.5 text-xs"
                     />
                   </div>
 

@@ -16,7 +16,7 @@
   }
 }
 
-@layer utilities {
+@layer components {
   .card-surface {
     @apply bg-white dark:bg-[#151518] border border-zinc-200/90 dark:border-white/[0.07] rounded-[22px] dark:shadow-card-dark;
   }
